@@ -62,3 +62,57 @@ font-weight: bold;
 .sidebar button:active{
     background-color: rgb(187, 228, 255);
 }
+
+.opcao {
+    background: lightgray;
+    padding: 20px;
+    border: 3px solid lightgray;
+    margin: 5px;
+}
+
+.popup {
+    background: linear-gradient(180deg, white, lightblue);
+    position: absolute;
+    top: 30%;
+    z-index: 5;
+    width: 300px;
+    height: 70%;
+    padding: 20px;
+    text-align: center;
+    margin: 50px;
+    
+}
+
+.btnCompra {
+    background: linear-gradient(180deg, green, limegreen);
+    border: 3px solid darkgreen;
+    border-radius: 10px;
+    padding: 10px;
+    position: relative;
+    bottom: -330px;
+    color: white;
+    font-family: "quicksand";
+    text-decoration: none;
+    font-size: 15px;
+    margin-left: 10px;
+}
+
+.btnCancelar {
+    background: linear-gradient(180deg, darkred, red);
+    border: 3px solid maroon;
+    border-radius: 10px;
+    padding: 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    position: relative;
+    bottom: -330px;
+    color: white;
+    font-family: "quicksand";
+    text-decoration: none;
+    font-size: 15px;
+    margin-right: 10px;
+}
+
+.popup h3 {
+    font-size: 50px;
+}

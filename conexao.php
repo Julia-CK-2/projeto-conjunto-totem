@@ -1,12 +1,17 @@
 <?php
+$host = "localhost";
+$user = "root";
+$pass = "";
+$dbname = "lanchonete2026";
 
-	$host = "localhost"; 
-	$user = "root"; 
-	$pass = ""; 
-	$projeto = "projeto_token";
-			
-	$conexao = mysqli_connect($host, $user, $pass, $projeto_token) or die ("Problemas com a conexão do Banco de Dados");
-
+try {
+    $pdo = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $user,
+        $pass,
+        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+    );
+} catch (PDOException $erro) {
+    die("Erro na conexão: " . $erro->getMessage());
+}
 ?>
-
-

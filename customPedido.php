@@ -67,6 +67,7 @@ if (!empty($_SESSION['carrinho'])) {
     $stmt->execute($ids);
     $resultados = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -94,12 +95,15 @@ if (!empty($_SESSION['carrinho'])) {
 </tr>
 </thead>
 <tbody>
+<?php $totalCompra = 0; ?>
+
 <?php foreach ($resultados as $dados):
 $cd = (int) $dados['cd_item'];
 $nome = htmlspecialchars($dados['nome']);
 $preco = (float) $dados['preco'];
 $quantidade = (int) $_SESSION['carrinho'][$cd];
-    $total = $preco * $quantidade;
+$total = $preco * $quantidade;
+    $totalCompra += $total;
 ?>
     <tr>
     <td><?= $cd ?></td>
@@ -144,6 +148,8 @@ value="aumentar">
     <?php endforeach ?>
     </tbody>
     </table>
+<p><strong>Total da compra: R$ <?= number_format($totalCompra, 2, ',', '.') ?></strong></p>
+
     <?php endif ?>
 
     <div class="container">
@@ -151,7 +157,7 @@ value="aumentar">
     <button type="submit">Cancelar</button>
     </form>
 
-    <form method="POST" action="enviando.php">
+    <form method="POST" action="confirmacao_pedido.php">
             <button type="submit">Finalizar</button>
         </form>
     </div>

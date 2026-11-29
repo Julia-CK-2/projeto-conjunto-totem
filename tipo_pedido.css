@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: 0;
+    font-family: "quicksand";
+}
+
+body{
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(180deg, white, white,#cee5ff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.container{
+    width:80%;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    column-gap: 12px;
+}
+
+.tipo_pedido{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 15px;
+    background: linear-gradient(180deg, #3fa5ff, #2158b6);
+    width: 150px;
+    height: 150px;
+    padding: 12px;
+}
+
+.tipo_pedido button{
+    background: #74a7ff;
+    border: none;
+    height:60px;
+    width: max-content;
+    padding: 5px;
+}
+
+a{
+    text-decoration: none;
+   /* color: #00234a;*/
+    color: white;
+    font-weight: bold;
+}
+
+.trian{
+    position: absolute;
+    left: 0;
+    bottom:0;
+    width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 400px 163px 0;
+  border-color: transparent transparent #a40b0b transparent;
+}

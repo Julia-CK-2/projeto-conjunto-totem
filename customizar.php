@@ -1,96 +1,163 @@
 <?php
+session_start();
 include './conexao.php';
 
-// Verifica se o campo de busca foi enviado via POST
-$confirmar = isset($_POST["txtConfirmar"]) ? $_POST["txtConfirmar"] : "";
-
-// Consulta utilizando as colunas reais da sua tabela 'ingredientes'
-$sql = "SELECT * FROM ingredientes WHERE nome LIKE :confirmar";
-$stmt = $pdo->prepare($sql);
-$stmt->bindValue(':confirmar', "%$confirmar%", PDO::PARAM_STR);
-$stmt->execute();
-
-$resultados = $stmt->fetchAll(PDO::FETCH_ASSOC);
-$linhas = count($resultados);
-
-if ($linhas > 0) {
-    echo "<table border='1'>";
-    echo "<tr>";
-    echo "<td>Código</td>";
-    echo "<td>Ingrediente</td>";
-    echo "<td>Preço Unitário</td>";
-    echo "<td>Quantidade</td>";
-    echo "<td>Total do Ingrediente</td>";
-    echo "<td colspan='2'>Operações</td>";
-    echo "</tr>";
-
-    foreach ($resultados as $dados) {
-        // Usando a chave primária correta da sua tabela
-        $cd = $dados["cd_ingredientes"];
-        $nome = $dados["nome"];
-        $preco = $dados["preco"];
-        // Como a quantidade pode vir nula ou 0 inicialmente, tratamos com operador de coalescência
-        $quantidade = $dados["quantidade"] ?? 0;
-
-        // Cálculo do total do ingrediente (Preço x Quantidade)
-        $total_ingrediente = $preco * $quantidade;
-    
-        echo "<tr>"
-           . "<td>$cd</td>"
-           . "<td>$nome</td>"
-           . "<td>R$ " . number_format($preco, 2, ',', '.') . "</td>"
-           
-           // Coluna de quantidade com os botões de - e +
-           . "<td align='center'>"
-           . "<form method='POST' action='alterar.php' style='display:inline;'>"
-           . "<input type='hidden' name='operacao' value='diminuir'>"
-           . "<input type='hidden' name='cd_ingredientes' value='$cd'>"
-           . "<input type='submit' value=' - '>"
-           . "</form>"
-           . " <span style='margin: 0 10px;'>$quantidade</span> "
-           . "<form method='POST' action='alterar.php' style='display:inline;'>"
-           . "<input type='hidden' name='operacao' value='aumentar'>"
-           . "<input type='hidden' name='cd_ingredientes' value='$cd'>"
-           . "<input type='submit' value=' + '>"
-           . "</form>"
-           . "</td>"
-
-           // Exibe o preço total calculado
-           . "<td>R$ " . number_format($total_ingrediente, 2, ',', '.') . "</td>"
-
-           // Botão de Confirmar/Ação individual
-           . "<td>"
-           . "<form method='POST' action='alterar.php'>"
-           . "<input type='hidden' name='operacao' value='confirmar'>"
-           . "<input type='hidden' name='cd_ingredientes' value='$cd'>"
-           . "<input type='submit' value='Confirmar'>"
-           . "</form>"
-           . "</td>"
-           
-           . "</tr>";
-    }
-    echo "</table>";
-} else {
-    echo "<p>Não há nenhum ingrediente encontrado.</p>";
+$cdItem = filter_input(INPUT_POST, 'cd_item', FILTER_VALIDATE_INT);
+if ($cdItem === null || $cdItem === false) {
+    $cdItem = filter_input(INPUT_GET, 'cd_item', FILTER_VALIDATE_INT);
 }
-?>
 
+if ($cdItem === null || $cdItem === false || $cdItem <= 0
+    || !isset($_SESSION['carrinho'][$cdItem])
+) {
+    ?>
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>Personalizar pedido</title>
+    </head>
+    <body>
+        <p>Não há nenhum item para personalizar.</p>
+        <form method="GET" action="tela_inicio.html">
+            <button type="submit">Voltar</button>
+        </form>
+    </body>
+    </html>
+    <?php
+    exit;
+}
+
+$stmt = $pdo->prepare(
+    'SELECT cd_ingredientes, nome, preco
+     FROM ingredientes
+     ORDER BY nome'
+);
+$stmt->execute();
+$ingredientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$ingredientesPorId = [];
+
+foreach ($ingredientes as $ingrediente) {
+    $ingredientesPorId[(int) $ingrediente['cd_ingredientes']] = $ingrediente;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST'
+    && isset($_POST['operacao'], $_POST['cd_ingredientes'])
+) {
+    $cdIngrediente = filter_input(INPUT_POST, 'cd_ingredientes', FILTER_VALIDATE_INT);
+    $operacao = $_POST['operacao'];
+
+    if ($cdIngrediente !== false && isset($ingredientesPorId[$cdIngrediente])) {
+        if (!isset($_SESSION['customizacoes'][$cdItem])) {
+            $_SESSION['customizacoes'][$cdItem] = [];
+        }
+
+        if ($operacao === 'aumentar') {
+            $quantidadeAtual = (int) ($_SESSION['customizacoes'][$cdItem][$cdIngrediente] ?? 0);
+            $_SESSION['customizacoes'][$cdItem][$cdIngrediente] = $quantidadeAtual + 1;
+        } elseif ($operacao === 'diminuir') {
+            $quantidadeAtual = (int) ($_SESSION['customizacoes'][$cdItem][$cdIngrediente] ?? 0);
+
+            if ($quantidadeAtual <= 1) {
+                unset($_SESSION['customizacoes'][$cdItem][$cdIngrediente]);
+            } else {
+                $_SESSION['customizacoes'][$cdItem][$cdIngrediente] = $quantidadeAtual - 1;
+            }
+        }
+    }
+
+    header('Location: customizar.php?cd_item=' . $cdItem);
+    exit;
+}
+
+$stmt = $pdo->prepare('SELECT nome FROM item WHERE cd_item = ?');
+$stmt->execute([$cdItem]);
+$item = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$item) {
+    header('Location: customPedido.php');
+    exit;
+}
+
+$nomeItem = htmlspecialchars($item['nome'], ENT_QUOTES, 'UTF-8');
+$quantidadeItem = (int) $_SESSION['carrinho'][$cdItem];
+$totalAdicionais = 0;
+?>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-	<meta charset="UTF-8">
-	<link rel="stylesheet" href="style.css">
-	<title>Totem de pedidos</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Personalizar pedido</title>
 </head>
 <body>
-	<div class="container">
-        <div class="confirmacao_pedido">
-            <button id="cancelar" name="Cancelar"> Cancelar </button>
-        </div>
+    <h1>Personalizar: <?= $nomeItem ?></h1>
+    <?php if (empty($ingredientes)): ?>
+        <p>Não há ingredientes disponíveis para customizar o pedido.</p>
+    <?php else: ?>
+        
 
-        <div class="tipo_pedido">
-            <button id="confirmar" name="Confirmar"> Finalizar </button>
-        </div>
-        <br>
-	</div>
+    <table border="1">
+    <thead>
+        <tr>
+            <th>Ingrediente</th>
+            <th>Preço unitário</th>
+            <th>Quantidade</th>
+            <th>Total no pedido</th>
+        </tr>
+    </thead>
+<tbody>
+        
+<?php foreach ($ingredientes as $ingrediente):
+    $cdIngrediente = (int) $ingrediente['cd_ingredientes'];
+    $nomeIngrediente = htmlspecialchars($ingrediente['nome'], ENT_QUOTES, 'UTF-8');
+    $preco = (float) $ingrediente['preco'];
+    $quantidade = (int) ($_SESSION['customizacoes'][$cdItem][$cdIngrediente] ?? 0);
+    $totalIngrediente = $preco * $quantidade * $quantidadeItem;
+    $totalAdicionais += $totalIngrediente;
+?>
+
+
+<tr>
+    <td><?= $nomeIngrediente ?></td>
+    <td>R$ <?= number_format($preco, 2, ',', '.') ?></td>
+    <td>
+        <form method="POST" action="customizar.php" style="display:inline;">
+            <input type="hidden" name="cd_item" value="<?= $cdItem ?>">
+            <input type="hidden" name="cd_ingredientes" value="<?= $cdIngrediente ?>">
+            <input type="hidden" name="operacao" value="diminuir">
+            <button type="submit" aria-label="Diminuir <?= $nomeIngrediente ?>">-</button>
+        </form>
+
+
+
+<?php echo $quantidade; ?>
+    <form method="POST" action="customizar.php" style="display:inline;">
+        <input type="hidden" name="cd_item" value="<?= $cdItem ?>">
+        <input type="hidden" name="cd_ingredientes" value="<?= $cdIngrediente ?>">
+        <input type="hidden" name="operacao" value="aumentar">
+        <button type="submit" aria-label="Aumentar <?= $nomeIngrediente ?>">+</button>
+</form>
+    </td>
+    <td>R$ <?= number_format($totalIngrediente, 2, ',', '.') ?></td>
+    </tr>
+    <?php endforeach; ?>
+    </tbody>
+    </table>
+    
+    <p><strong>Total dos adicionais: R$ <?= number_format($totalAdicionais, 2, ',', '.') ?></strong></p>
+    <?php endif; ?>
+
+    <div class="container">
+        <form method="GET" action="customPedido.php">
+            <button type="submit">Voltar ao pedido</button>
+        </form>
+        <form method="GET" action="confirmacao_pedido.php">
+            <button type="submit">Finalizar</button>
+        </form>
+    </div>
 </body>
 </html>

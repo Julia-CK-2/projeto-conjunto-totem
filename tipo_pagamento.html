@@ -6,28 +6,31 @@
 	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 </head>
 <body>
+    <form method="POST" action="confirmacao_pedido.php">
 	<div class="container">
         <div class="tipo_pedido">
 		<img>
 		
-		<button id="pix" name="pix" onclick=" "> <a href="confirmacao_pagamento.html">Pix</a> </button>
+		<button id="pix" name="tipo_pagamento" value="Pix" type="submit"> Pix</button>
 		</div>
 
         <div class="tipo_pedido">
             <img>
             
-            <button id="cartao" name="cartao" onclick=" "> <a href="confirmacao_pagamento.html">Cartão de crédito</a> </button>
+            <button id="cartao" name="tipo_pagamento" value="Cartão de crédito"  type="submit">Cartão de crédito</button>
             </div>
             <br>
-	</div>
+
 
     <div class="tipo_pedido">
             <img>
             
-            <button id="dinheiro" name="dinheiro" onclick=" "> <a href="confirmacao_pagamento.html">Dinheiro</a> </button>
+            <button id="dinheiro" name="tipo_pagamento" value="Dinheiro" type="submit">Dinheiro </button>
             </div>
             <br>
 	</div>
+
+    </form>
 
 </body>
 </html> 

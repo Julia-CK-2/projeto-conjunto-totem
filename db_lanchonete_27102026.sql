@@ -74,3 +74,6 @@ insert into item(cd_item, nome, ds_tipo, preco) values
 (15, 'Combo de Quarteirão, Fritas e Refri', 'Combo', 55.75),
 (16, 'Combo de Double Cheese, Fritas e Refri', 'Combo', 40.35),
 (17, 'Combo Full Meal', 'Combo', 40.35);
+
+ALTER TABLE item ADD COLUMN quantidade INT NOT NULL DEFAULT 1;
+

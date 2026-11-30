@@ -153,7 +153,7 @@ $totalAdicionais = 0;
 
     <div class="container">
         <form method="GET" action="customPedido.php">
-            <button type="submit">Voltar ao pedido</button>
+            <button type="submit"  id="voltar">Voltar ao pedido</button>
         </form>
         <form method="GET" action="confirmacao_pedido.php">
             <button type="submit">Finalizar</button>

@@ -109,7 +109,7 @@ if (!empty($idsIngredientes)) {
 <?php endif; ?>
 
     <form method="GET" action="customPedido.php">
-        <button type="submit">Voltar ao pedido</button>
+        <button type="submit" id="voltar">Voltar ao pedido</button>
     </form>
 </body>
 </html>

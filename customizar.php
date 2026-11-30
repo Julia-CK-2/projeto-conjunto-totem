@@ -22,7 +22,7 @@ if ($cdItem === null || $cdItem === false || $cdItem <= 0
     <body>
         <p>Não há nenhum item para personalizar.</p>
         <form method="GET" action="tela_inicio.html">
-            <button type="submit">Voltar</button>
+            <button type="submit" id="voltar">Voltar</button>
         </form>
     </body>
     </html>

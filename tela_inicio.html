@@ -37,8 +37,6 @@
 	
 </button>
 
-
-
 <div class="popup" style="display: none;">
     <h3>aaa</h3>
 	<img>
@@ -49,8 +47,10 @@
 
 	<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
-
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="15">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 </div>
 	</div>
@@ -75,7 +75,10 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="16">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 
 </div>
@@ -100,7 +103,10 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="17">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 	</div>
 
@@ -112,7 +118,7 @@
 	<img src=""> <h1>Hambúrgueres</h1>
 
 	<div class="op">
-	<button class="opcao" id="1" onclick="mostraPro()">
+	<button class="opcao" id="1" onclick="mostraPro(this)">
 		<img src="">
 		<h2 class="ti">Titulo</h2>
 		<p><span class="p">0</span></p>
@@ -129,13 +135,16 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="1">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 	</div>
 	</div>
 
 	<div class="op">
-	<button class="opcao" id="2" onclick="mostraPro()">
+	<button class="opcao" id="2" onclick="mostraPro(this)">
 		<img src="">
 		<h2 class="ti">Titulo</h2>
 		<p><span class="p">0</span></p>
@@ -152,14 +161,17 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="2">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 
 	</div>
 	</div>
 
 	<div class="op">
-	<button class="opcao" id="3" onclick="mostraPro()">
+	<button class="opcao" id="3" onclick="mostraPro(this)">
 		<img src="">
 		<h2 class="ti">Titulo</h2>
 		<p><span class="p">0</span></p>
@@ -176,14 +188,17 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="3">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 
 	</div>
 	</div>
 
 	<div class="op">
-	<button class="opcao" id="4" onclick="mostraPro()">
+	<button class="opcao" id="4" onclick="mostraPro(this)">
 	<img src="">
 	<h2 class="ti">Titulo</h2>
 	<p><span class="p">0</span></p>
@@ -200,14 +215,17 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="4">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 
 	</div>
 	</div>
 
 	<div class="op">
-<button class="opcao" id="5" onclick="mostraPro()">
+<button class="opcao" id="5" onclick="mostraPro(this)">
 	<img src="">
 	<h2 class="ti">Titulo</h2>
 	<p><span class="p">0</span></p>
@@ -224,13 +242,16 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="5">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 	</div>
 	</div>
 
 	<div class="op">
-<button class="opcao" id="6" onclick="mostraPro()">
+<button class="opcao" id="6" onclick="mostraPro(this)">
 	<img src="">
 	<h2 class="ti">Titulo</h2>
 	<p><span class="p">0</span></p>
@@ -247,13 +268,16 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="6">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 	</div>
 	</div>
 
 	<div class="op">
-<button class="opcao" id="7" onclick="mostraPro()">
+<button class="opcao" id="7" onclick="mostraPro(this)">
 	<img src="">
 	<h2 class="ti">Titulo</h2>
 	<p><span class="p">0</span></p>
@@ -270,7 +294,10 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="7">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 	</div>
 	</div>
@@ -281,7 +308,7 @@
 	<img src=""> <h1>Acompanhamentos </h1>
 
  <div class="op">
-   <button class="opcao" id="10" onclick="mostraPro()">
+   <button class="opcao" id="10" onclick="mostraPro(this)">
 	<img src="">
 	<h2 class="ti">Titulo</h2>
 	<p><span class="p">0</span></p>
@@ -298,13 +325,16 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="10">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 	</div>
  </div>
 
  <div class="op">
-<button class="opcao" id="11" onclick="mostraPro()">
+<button class="opcao" id="11" onclick="mostraPro(this)">
 	<img src="">
 	<h2 class="ti">Titulo</h2>
 	<p><span class="p">0</span></p>
@@ -321,7 +351,10 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="11">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 
 	</div>
@@ -333,7 +366,7 @@
 	<img src=""> <h1>Sobremesas </h1>
 
    	<div class="op">
-	<button class="opcao" id="8" onclick="mostraPro()">
+	<button class="opcao" id="8" onclick="mostraPro(this)">
 		<img src="">
 		<h2 class="ti">Titulo</h2>
 		<p><span class="p">0</span></p>
@@ -350,13 +383,16 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="8">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 	</div>
    	</div>
 
    	<div class="op">
-	<button class="opcao" id="9" onclick="mostraPro()">
+	<button class="opcao" id="9" onclick="mostraPro(this)">
 	<img src="">
 	<h2 class="ti">Titulo</h2>
 	<p><span class="p">0</span></p>
@@ -375,7 +411,10 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="9">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 	</div>
 	</div>
@@ -386,7 +425,7 @@
 	<img src=""> <h1>Bebidas </h1>
 
    	<div class="op">
-	<button class="opcao" id="12" onclick="mostraPro()">
+	<button class="opcao" id="12" onclick="mostraPro(this)">
 		<img src="">
 		<h2 class="ti">Titulo</h2>
 		<p><span class="p">0</span></p>
@@ -401,14 +440,19 @@
 
 	<p></p>
 
-	<a class="btnCompra" href="customPedido.php">Comprar</a>
+	<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
+
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="12">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 	</div>
    	</div>
    	
 	
 <div class="op">
-	<button class="opcao" id="13" onclick="mostraPro()">
+	<button class="opcao" id="13" onclick="mostraPro(this)">
 		<img src="">
 		<h2 class="ti">Titulo</h2>
 		<p><span class="p">0</span></p>
@@ -425,7 +469,10 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="13">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 
 	</div>
@@ -433,7 +480,7 @@
 </div>
 
    	<div class="op">
-	<button class="opcao" id="14" onclick="mostraPro()">
+	<button class="opcao" id="14" onclick="mostraPro(this)">
 		<img src="">
 		<h2 class="ti">Titulo</h2>
 		<p><span class="p">0</span></p>
@@ -451,7 +498,10 @@
 
 		<button class="btnCancelar" onclick="cancelar(this)"> <b>cancelar</b> </button>
 
-	<a class="btnCompra" href="customPedido.php"> <b>adicionar</b> </a>
+	<form action="customPedido.php" method="POST">
+		<input type="hidden" name="cd_item" value="14">
+	<button type="submit" name="adicionar" class="btnCompra" href="customPedido.php"> <b>adicionar</b> </button>
+	</form>
 
 	</div>
    	</div>
